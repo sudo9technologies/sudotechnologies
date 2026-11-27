@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sudo Technologies — Smart Business Growth Starts From Here</title>
+  <meta name="description" content="Smart Business Growth Starts From Here. Sudo Technologies in Kadapa helps local shops, growing brands, and companies bring in more customers through simple Digital Marketing, Mobile Apps, Websites, Trade Portals, and Billing & Stock Software." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="antialiased selection:bg-cyan-200 selection:text-slate-900">
+  <!-- Non-blocking Toast Banner -->
+  <div id="toastBanner" role="status" aria-live="polite" class="toast-msg studio-glass-strong rounded-2xl px-4 py-3 text-sm font-semibold text-slate-900 border-cyan-300/80"></div>
+
+  <!-- PUBLIC APPLICATION -->
+  <div id="publicView">
+    <!-- Sticky Frosted Navbar -->
+    <header class="sticky top-0 z-50 navbar-glass">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+        <a href="#home" class="logo-highlight-pill shrink-0 min-w-0">
+          <span class="sudo-terminal-badge font-terminal w-12 h-12 text-base select-none" aria-hidden="true">
+            <span class="prompt-glyph">$</span><span class="prompt-cursor">_</span>
+          </span>
+          <div class="leading-tight min-w-0 pr-1">
+            <span class="block text-base sm:text-lg font-extrabold tracking-tight brand-multicolor-text truncate">Sudo <span class="brand-accent">Technologies</span></span>
+            <span class="block text-[11px] sm:text-xs font-semibold text-cyan-800 truncate">Smart Business Growth Starts From Here</span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6 lg:gap-7 text-sm font-semibold text-slate-700" aria-label="Main Navigation">
+          <a href="#home" class="hover:text-cyan-700 transition">Home</a>
+          <a href="#services" class="hover:text-cyan-700 transition">Services</a>
+          <a href="#digital-marketing" class="hover:text-cyan-700 transition">Digital Marketing</a>
+          <a href="#contact" class="hover:text-cyan-700 transition">Contact</a>
+        </nav>
+
+        <div class="hidden sm:flex items-center gap-2.5 shrink-0">
+          <button type="button" data-open-booking class="btn-cyan-pill px-4 py-2 text-xs lg:text-sm whitespace-nowrap">
+            Book a Free Consultation
+          </button>
+          <a href="https://wa.me/919030309036?text=Hello%20Sudo%20Technologies%2C%20I%20would%20like%20a%20free%20consultation." target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs lg:text-sm font-semibold text-emerald-900 bg-emerald-50/90 hover:bg-emerald-500 hover:text-white border border-emerald-300/90 transition whitespace-nowrap">
+            <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.32a8.188 8.188 0 0 1-1.26-4.38c.01-4.54 3.7-8.23 8.25-8.23m-3.53 4.75c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.39 1.37.5.57.18 1.1.16 1.51.1.46-.07 1.41-.58 1.61-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28s-1.41-.7-1.63-.78c-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.93-1.19-.71-.64-1.19-1.42-1.33-1.66-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.47-.39-.4-.54-.41h-.46Z"/></svg>
+            <span>WhatsApp</span>
+          </a>
+        </div>
+
+        <button type="button" id="mobileDrawerBtn" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden p-2.5 rounded-xl bg-white/90 border border-slate-200 text-slate-800 shrink-0">
+          <svg id="mobileDrawerIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div id="mobileDrawer" class="hidden md:hidden px-4 pb-4 pt-2 border-t border-slate-200/80 bg-white/95 backdrop-blur-xl space-y-2">
+        <a href="#home" class="mobile-link block py-2.5 px-3 rounded-xl font-semibold text-slate-800 hover:bg-cyan-50">Home</a>
+        <a href="#services" class="mobile-link block py-2.5 px-3 rounded-xl font-semibold text-slate-800 hover:bg-cyan-50">Services</a>
+        <a href="#digital-marketing" class="mobile-link block py-2.5 px-3 rounded-xl font-semibold text-slate-800 hover:bg-cyan-50">Digital Marketing</a>
+        <a href="#contact" class="mobile-link block py-2.5 px-3 rounded-xl font-semibold text-slate-800 hover:bg-cyan-50">Contact</a>
+        <div class="pt-2 flex flex-col gap-2">
+          <button type="button" data-open-booking class="btn-cyan-pill w-full py-3 text-sm">Book a Free Consultation</button>
+          <a href="https://wa.me/919030309036" target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-full text-sm font-semibold bg-emerald-50 border border-emerald-300 text-emerald-900">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.32a8.188 8.188 0 0 1-1.26-4.38c.01-4.54 3.7-8.23 8.25-8.23m-3.53 4.75c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.39 1.37.5.57.18 1.1.16 1.51.1.46-.07 1.41-.58 1.61-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28s-1.41-.7-1.63-.78c-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.93-1.19-.71-.64-1.19-1.42-1.33-1.66-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.47-.39-.4-.54-.41h-.46Z"/></svg>
+            <span>Chat on WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO SECTION (#home) -->
+    <section id="home" class="pt-7 pb-10 lg:pt-10 lg:pb-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Left Editorial Intro Card (6 cols) -->
+          <div class="lg:col-span-6 studio-glass-strong rounded-3xl p-6 sm:p-8">
+            <h1 class="font-editorial text-3xl sm:text-4xl xl:text-[2.55rem] font-bold tracking-tight text-slate-900 leading-[1.15]">
+              Smart Business Growth Starts From Here.
+            </h1>
+
+            <!-- Highlighted 5 Core Pillars Strip on First Page -->
+            <div class="mt-5">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs sm:text-[13px] font-extrabold uppercase tracking-wider text-cyan-800">What We Build &amp; Grow For You</span>
+                <a href="#services" data-hero-cat="ALL" class="hero-service-jump text-xs sm:text-[13px] font-bold text-cyan-700 hover:text-cyan-900 hover:underline transition">
+                  View All Services &rarr;
+                </a>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <a href="#digital-marketing" class="hero-service-jump group flex items-center gap-3 p-3 rounded-2xl bg-gradient-to-r from-cyan-600 to-sky-600 text-white shadow-sm hover:shadow-md hover:-translate-y-0.5 transition">
+                  <span class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+                  </span>
+                  <div class="min-w-0">
+                    <span class="block text-sm font-bold tracking-tight leading-snug">Digital Marketing</span>
+                    <span class="block text-xs font-medium text-cyan-50/95 leading-snug mt-0.5">Google Maps, Ads &amp; WhatsApp</span>
+                  </div>
+                </a>
+
+                <a href="#services" data-hero-cat="AI Assistants & Voice Agents" class="hero-service-jump group flex items-center gap-3 p-3 rounded-2xl bg-slate-900 text-white border border-cyan-400/40 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition">
+                  <span class="w-9 h-9 rounded-xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" /></svg>
+                  </span>
+                  <div class="min-w-0">
+                    <span class="block text-sm font-bold tracking-tight text-cyan-200 leading-snug">AI &amp; Calling Assistants</span>
+                    <span class="block text-xs font-medium text-slate-300 leading-snug mt-0.5">24/7 Voice Receptionist &amp; Chat</span>
+                  </div>
+                </a>
+
+                <a href="#services" data-hero-cat="App Development Services" class="hero-service-jump group flex items-center gap-3 p-3 rounded-2xl bg-white/95 border border-cyan-200/90 text-slate-900 shadow-2xs hover:border-cyan-500 hover:bg-cyan-50/70 transition">
+                  <span class="w-9 h-9 rounded-xl bg-cyan-500/15 text-cyan-700 flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
+                  </span>
+                  <div class="min-w-0">
+                    <span class="block text-sm font-bold tracking-tight text-slate-900 leading-snug">Mobile Apps</span>
+                    <span class="block text-xs font-medium text-slate-600 leading-snug mt-0.5">Android &amp; iOS Store Apps</span>
+                  </div>
+                </a>
+
+                <a href="#services" data-hero-cat="Website Designing Services" class="hero-service-jump group flex items-center gap-3 p-3 rounded-2xl bg-white/95 border border-cyan-200/90 text-slate-900 shadow-2xs hover:border-cyan-500 hover:bg-cyan-50/70 transition">
+                  <span class="w-9 h-9 rounded-xl bg-sky-500/15 text-sky-700 flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9" /></svg>
+                  </span>
+                  <div class="min-w-0">
+                    <span class="block text-sm font-bold tracking-tight text-slate-900 leading-snug">Websites &amp; Portals</span>
+                    <span class="block text-xs font-medium text-slate-600 leading-snug mt-0.5">Business, B2B &amp; Property Sites</span>
+                  </div>
+                </a>
+
+                <a href="#services" data-hero-cat="Software Development Services" class="hero-service-jump sm:col-span-2 group flex items-center justify-between gap-3 p-3 rounded-2xl bg-white/95 border border-cyan-200/90 text-slate-900 shadow-2xs hover:border-cyan-500 hover:bg-cyan-50/70 transition">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-700 flex items-center justify-center shrink-0">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
+                    </span>
+                    <div class="min-w-0">
+                      <span class="block text-sm font-bold tracking-tight text-slate-900 leading-snug">Billing &amp; Stock Software</span>
+                      <span class="block text-xs font-medium text-slate-600 leading-snug mt-0.5">GST Billing, Inventory, ERP, CRM &amp; Dealer Tools</span>
+                    </div>
+                  </div>
+                  <span class="text-sm font-bold text-cyan-700 shrink-0 pr-1">&rarr;</span>
+                </a>
+              </div>
+            </div>
+
+            <p class="mt-3.5 text-sm sm:text-base text-slate-600 leading-relaxed">
+              We help local shops, growing brands, and companies bring in more customers through simple Digital Marketing, easy-to-use Mobile Apps, clear Websites, Trade Portals, and everyday Billing &amp; Stock Software.
+            </p>
+
+            <!-- Rotating Idea Showcase (Digital Marketing First) -->
+            <div class="mt-5 rounded-2xl bg-slate-900 text-white p-4 border border-cyan-400/30 shadow-inner">
+              <div class="flex items-center justify-between gap-2 text-xs mb-1.5">
+                <span id="twCategory" class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 font-semibold">Digital Marketing</span>
+                <span id="twTagline" class="text-slate-300 truncate">More local calls &amp; online orders</span>
+              </div>
+              <div class="text-sm sm:text-[15px] font-medium text-cyan-50 min-h-[24px] flex items-center">
+                <span id="twText"></span>
+                <span class="inline-block w-0.5 h-4 bg-cyan-400 ml-1 animate-pulse"></span>
+              </div>
+            </div>
+
+            <!-- Primary Electric-Cyan Pill CTA -->
+            <div class="mt-6">
+              <div class="relative mb-3 rounded-2xl overflow-hidden border border-white/95 shadow-xs bg-cyan-50/70">
+                <img
+                  id="heroGrowImg"
+                  src="https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=900"
+                  onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80';"
+                  alt="Business owners and digital specialists planning online growth, mobile apps, and sales"
+                  class="w-full h-36 sm:h-40 object-cover transition-opacity duration-300"
+                  loading="eager"
+                />
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3">
+                <button type="button" data-open-booking class="btn-cyan-pill px-6 py-3.5 text-sm sm:text-base">
+                  Book a Free Consultation
+                </button>
+                <a href="https://wa.me/919030309036?text=Hello%20Sudo%20Technologies%2C%20I%20would%20like%20to%20talk%20about%20growing%20my%20business." target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full px-5 py-3.5 text-sm font-semibold text-emerald-950 bg-emerald-50/90 hover:bg-emerald-500 hover:text-white border border-emerald-300/90 shadow-xs transition">
+                  <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.32a8.188 8.188 0 0 1-1.26-4.38c.01-4.54 3.7-8.23 8.25-8.23m-3.53 4.75c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.39 1.37.5.57.18 1.1.16 1.51.1.46-.07 1.41-.58 1.61-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28s-1.41-.7-1.63-.78c-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.93-1.19-.71-.64-1.19-1.42-1.33-1.66-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.47-.39-.4-.54-.41h-.46Z"/></svg>
+                  <span>Talk to Us on WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Stage: Quick Consultation Form Centered Beside Intro Card (6 cols) -->
+          <div class="lg:col-span-6 flex items-center justify-center">
+            <div class="studio-glass-strong rounded-3xl p-6 sm:p-8 w-full my-auto">
+              <div class="mb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-cyan-700">Talk to Us on WhatsApp</span>
+                <h2 class="font-editorial text-xl sm:text-2xl font-bold text-slate-900">Book a Free Consultation</h2>
+              </div>
+
+              <form id="heroBookingForm" class="grid grid-cols-1 sm:grid-cols-2 gap-3" novalidate>
+                <div>
+                  <label for="heroName" class="block text-xs font-semibold text-slate-700 mb-1">Your Name *</label>
+                  <input id="heroName" name="name" type="text" placeholder="e.g., Karthik Reddy" required class="w-full rounded-xl px-3.5 py-2.5 bg-white/95 border border-slate-300/90 text-slate-900 focus:outline-none focus:border-cyan-500" />
+                </div>
+                <div>
+                  <label for="heroPhone" class="block text-xs font-semibold text-slate-700 mb-1">Mobile or WhatsApp Number *</label>
+                  <input id="heroPhone" name="phone" type="tel" placeholder="e.g., +91 9876543210" required class="w-full rounded-xl px-3.5 py-2.5 bg-white/95 border border-slate-300/90 text-slate-900 focus:outline-none focus:border-cyan-500" />
+                </div>
+                <div>
+                  <label for="heroService" class="block text-xs font-semibold text-slate-700 mb-1">What Do You Need? *</label>
+                  <select id="heroService" name="service" class="w-full rounded-xl px-3.5 py-2.5 bg-white/95 border border-slate-300/90 text-slate-900 focus:outline-none focus:border-cyan-500"></select>
+                </div>
+                <div>
+                  <label for="heroSlot" class="block text-xs font-semibold text-slate-700 mb-1">Best Time to Call / Chat *</label>
+                  <select id="heroSlot" name="slot" class="w-full rounded-xl px-3.5 py-2.5 bg-white/95 border border-slate-300/90 text-slate-900 focus:outline-none focus:border-cyan-500"></select>
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="heroDetails" class="block text-xs font-semibold text-slate-700 mb-1">Tell Us About Your Shop or Business *</label>
+                  <textarea id="heroDetails" name="details" rows="2" placeholder="Example: I run a grocery shop or clinic and want more local customers or a simple app..." required class="w-full rounded-xl px-3.5 py-2 bg-white/95 border border-slate-300/90 text-slate-900 focus:outline-none focus:border-cyan-500"></textarea>
+                </div>
+                <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-2 pt-1">
+                  <a href="tel:+919030309036" class="text-xs font-bold text-cyan-800 hover:underline">Or Call +91-9030309036</a>
+                  <button type="submit" class="btn-cyan-pill px-6 py-2.5 text-sm">
+                    Book &amp; Send to WhatsApp
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HORIZONTALLY SCROLLABLE SERVICES SHOWCASE (#services) -->
+    <section id="services" class="py-10 lg:py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="studio-glass-strong rounded-3xl p-6 sm:p-8">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-cyan-700">Digital Marketing, Apps, Websites &amp; Business Software</span>
+              <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-slate-900 mt-1">All Services We Offer</h2>
+              <p class="text-sm text-slate-600 mt-1 max-w-2xl">
+                Filter by category, search what you need, or open any card to see how it fits your shop, trade, or daily operations before booking a free walkthrough.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <div class="w-full sm:w-64">
+                <label for="serviceSearchInput" class="sr-only">Search services</label>
+                <input id="serviceSearchInput" type="search" placeholder="Type e.g. ads, shop, taxi, stock..." class="w-full rounded-full px-4 py-2 bg-white/95 border border-slate-300/90 text-slate-900 focus:outline-none focus:border-cyan-500" />
+              </div>
+
+              <!-- Horizontal Scroll Controls -->
+              <div class="flex items-center gap-1.5">
+                <button type="button" id="scrollServicesLeft" aria-label="Scroll services left" class="w-10 h-10 rounded-full bg-white hover:bg-cyan-50 border border-slate-300/90 text-slate-800 flex items-center justify-center shadow-xs transition cursor-pointer">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                  </svg>
+                </button>
+                <button type="button" id="scrollServicesRight" aria-label="Scroll services right" class="w-10 h-10 rounded-full bg-white hover:bg-cyan-50 border border-slate-300/90 text-slate-800 flex items-center justify-center shadow-xs transition cursor-pointer">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category Filter Pills (Digital Marketing First) -->
+          <div id="serviceCategoryPills" class="mt-5 flex flex-wrap gap-2">
+            <button type="button" data-cat="ALL" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-slate-900 text-white shadow-xs transition cursor-pointer">All Services</button>
+            <button type="button" data-cat="Digital Marketing Services" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/90 hover:bg-white text-slate-700 border border-slate-200 transition cursor-pointer">Digital Marketing</button>
+            <button type="button" data-cat="AI Assistants & Voice Agents" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/90 hover:bg-white text-slate-700 border border-slate-200 transition cursor-pointer">AI &amp; Calling Assistants</button>
+            <button type="button" data-cat="App Development Services" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/90 hover:bg-white text-slate-700 border border-slate-200 transition cursor-pointer">Mobile Apps</button>
+            <button type="button" data-cat="Portal Development Services" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/90 hover:bg-white text-slate-700 border border-slate-200 transition cursor-pointer">Trade &amp; News Portals</button>
+            <button type="button" data-cat="Website Designing Services" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/90 hover:bg-white text-slate-700 border border-slate-200 transition cursor-pointer">Websites</button>
+            <button type="button" data-cat="Software Development Services" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/90 hover:bg-white text-slate-700 border border-slate-200 transition cursor-pointer">Billing &amp; Stock Software</button>
+            <button type="button" data-cat="Management Services" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/90 hover:bg-white text-slate-700 border border-slate-200 transition cursor-pointer">Customer &amp; Dealer Tools</button>
+            <button type="button" data-cat="Additional Listed Services" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/90 hover:bg-white text-slate-700 border border-slate-200 transition cursor-pointer">Special Platforms</button>
+          </div>
+
+          <!-- Horizontal Scroll Track -->
+          <div id="horizontalServicesTrack" class="services-scroll-track mt-6" role="region" aria-label="Horizontally scrollable list of services"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEDICATED DIGITAL MARKETING GROWTH SECTION (#digital-marketing) -->
+    <section id="digital-marketing" class="pb-10 lg:pb-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="studio-glass-strong rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          <div class="lg:col-span-5 relative aspect-[16/10] lg:aspect-auto min-h-[260px] bg-cyan-50/60 overflow-hidden">
+            <img
+              id="dmSectionImg"
+              src="https://images.pexels.com/photos/6476254/pexels-photo-6476254.jpeg?auto=compress&cs=tinysrgb&w=900"
+              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80';"
+              alt="Digital marketing team analyzing social media reach, Google ads, and customer engagement"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+            <div class="absolute bottom-4 left-4 right-4 studio-glass rounded-2xl px-4 py-3">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-800">Get Found by Nearby &amp; Online Buyers</span>
+              <p class="text-xs sm:text-sm font-bold text-slate-900 mt-0.5">Google Maps, Instagram Reels, WhatsApp &amp; Easy Reports</p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
+            <div>
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-cyan-700">
+                <svg class="w-4 h-4 text-cyan-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                </svg>
+                <span>Digital Marketing First</span>
+              </span>
+              <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-slate-900 mt-1.5 flex items-start gap-2.5">
+                <span class="mt-1 w-8 h-8 rounded-xl bg-cyan-500/15 text-cyan-700 flex items-center justify-center shrink-0" aria-hidden="true">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                  </svg>
+                </span>
+                <span>Bring More People to Your Shop, Clinic, or Store Every Week</span>
+              </h2>
+              <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                Even if your business is in a smaller town or busy market road, customers search on their phones before they buy. We set up simple Google listings, short videos, ads, and WhatsApp messages so nearby and online buyers find you easily.
+              </p>
+
+              <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div class="studio-glass rounded-2xl p-4">
+                  <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-cyan-500/15 text-cyan-700 flex items-center justify-center shrink-0" aria-hidden="true">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                      </svg>
+                    </span>
+                    <span>Appear First on Google &amp; Maps</span>
+                  </h3>
+                  <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">When people search for your service in town or nearby areas, we help your shop or business show up clearly with directions and phone numbers.</p>
+                </div>
+                <div class="studio-glass rounded-2xl p-4">
+                  <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-sky-500/15 text-sky-700 flex items-center justify-center shrink-0" aria-hidden="true">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      </svg>
+                    </span>
+                    <span>Ads That Fit Your Budget</span>
+                  </h3>
+                  <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">We run focused ads on Google, Instagram, and Facebook only for people likely to buy—so you don't waste money on random clicks.</p>
+                </div>
+                <div class="studio-glass rounded-2xl p-4">
+                  <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-700 flex items-center justify-center shrink-0" aria-hidden="true">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                      </svg>
+                    </span>
+                    <span>Quick WhatsApp Replies &amp; Offers</span>
+                  </h3>
+                  <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Send festival offers, price lists, and instant replies on WhatsApp so interested customers get answers right away.</p>
+                </div>
+                <div class="studio-glass rounded-2xl p-4">
+                  <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-500/15 text-indigo-700 flex items-center justify-center shrink-0" aria-hidden="true">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                      </svg>
+                    </span>
+                    <span>Simple Monthly Updates</span>
+                  </h3>
+                  <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Every month we share plain, easy-to-read updates showing how many people saw your business and contacted you.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 flex flex-wrap items-center gap-3">
+              <button type="button" id="dmRequestAuditBtn" class="btn-cyan-pill px-6 py-3 text-xs sm:text-sm">
+                Get a Free Growth Check
+              </button>
+              <button type="button" id="dmScopeAiBtn" class="rounded-full px-5 py-3 text-xs sm:text-sm font-semibold text-slate-800 bg-white/95 hover:bg-white border border-slate-300/90 shadow-xs transition cursor-pointer">
+                Ask in Chat
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT, ADDRESS & SOCIAL MEDIA SECTION (#contact) -->
+    <footer id="contact" class="pb-12 pt-2">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="studio-glass-strong rounded-3xl p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5">
+            <div class="logo-highlight-pill inline-flex">
+              <span class="sudo-terminal-badge font-terminal w-12 h-12 text-base select-none" aria-hidden="true">
+                <span class="prompt-glyph">$</span><span class="prompt-cursor">_</span>
+              </span>
+              <div class="pr-1">
+                <div class="font-extrabold text-lg brand-multicolor-text">Sudo <span class="brand-accent">Technologies</span></div>
+                <div class="text-xs font-semibold text-cyan-800">Smart Business Growth Starts From Here</div>
+              </div>
+            </div>
+            <p class="mt-3.5 text-sm text-slate-600 leading-relaxed">
+              Friendly local support from Kadapa for shop owners, service providers, traders, and businesses anywhere.
+            </p>
+
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              <a href="#services" data-footer-cat="Digital Marketing Services" class="footer-cat-link px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/15 text-cyan-950 hover:bg-cyan-500 hover:text-white transition">Digital Marketing</a>
+              <a href="#services" data-footer-cat="AI Assistants & Voice Agents" class="footer-cat-link px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 text-cyan-200 hover:bg-cyan-600 hover:text-white transition">AI &amp; Calling Assistants</a>
+              <a href="#services" data-footer-cat="App Development Services" class="footer-cat-link px-3 py-1 rounded-full text-xs font-semibold bg-white/90 text-slate-700 border border-slate-200 hover:border-cyan-400 transition">Mobile Apps</a>
+              <a href="#services" data-footer-cat="Portal Development Services" class="footer-cat-link px-3 py-1 rounded-full text-xs font-semibold bg-white/90 text-slate-700 border border-slate-200 hover:border-cyan-400 transition">Trade &amp; News Portals</a>
+              <a href="#services" data-footer-cat="Website Designing Services" class="footer-cat-link px-3 py-1 rounded-full text-xs font-semibold bg-white/90 text-slate-700 border border-slate-200 hover:border-cyan-400 transition">Websites</a>
+              <a href="#services" data-footer-cat="Software Development Services" class="footer-cat-link px-3 py-1 rounded-full text-xs font-semibold bg-white/90 text-slate-700 border border-slate-200 hover:border-cyan-400 transition">Billing &amp; Stock</a>
+              <a href="#services" data-footer-cat="Management Services" class="footer-cat-link px-3 py-1 rounded-full text-xs font-semibold bg-white/90 text-slate-700 border border-slate-200 hover:border-cyan-400 transition">Customer &amp; Dealer Tools</a>
+            </div>
+
+            <div class="mt-5">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Follow &amp; Message Us</p>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <a href="https://wa.me/919030309036" target="_blank" rel="noopener" aria-label="WhatsApp" class="w-10 h-10 rounded-full bg-emerald-50 hover:bg-emerald-500 text-emerald-700 hover:text-white border border-emerald-200 flex items-center justify-center shadow-xs transition">
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.32a8.188 8.188 0 0 1-1.26-4.38c.01-4.54 3.7-8.23 8.25-8.23m-3.53 4.75c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.39 1.37.5.57.18 1.1.16 1.51.1.46-.07 1.41-.58 1.61-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28s-1.41-.7-1.63-.78c-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.93-1.19-.71-.64-1.19-1.42-1.33-1.66-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.47-.39-.4-.54-.41h-.46Z"/></svg>
+                </a>
+                <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram" class="w-10 h-10 rounded-full bg-white hover:bg-cyan-500 text-slate-700 hover:text-white border border-slate-200 flex items-center justify-center shadow-xs transition">
+                  <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                </a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn" class="w-10 h-10 rounded-full bg-white hover:bg-cyan-500 text-slate-700 hover:text-white border border-slate-200 flex items-center justify-center shadow-xs transition">
+                  <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                </a>
+                <a href="https://x.com" target="_blank" rel="noopener" aria-label="X" class="w-10 h-10 rounded-full bg-white hover:bg-cyan-500 text-slate-700 hover:text-white border border-slate-200 flex items-center justify-center shadow-xs transition">
+                  <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+                <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook" class="w-10 h-10 rounded-full bg-white hover:bg-cyan-500 text-slate-700 hover:text-white border border-slate-200 flex items-center justify-center shadow-xs transition">
+                  <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+                </a>
+                <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube" class="w-10 h-10 rounded-full bg-white hover:bg-cyan-500 text-slate-700 hover:text-white border border-slate-200 flex items-center justify-center shadow-xs transition">
+                  <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="studio-glass rounded-2xl p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <div class="w-9 h-9 rounded-xl bg-cyan-500/15 text-cyan-800 flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                  </div>
+                  <a href="https://maps.google.com/?q=Rajiv+Park+Road,+Kadapa,+Andhra+Pradesh,+India" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-cyan-50 hover:bg-cyan-500 text-cyan-900 hover:text-white border border-cyan-200 transition">
+                    <span>Get Directions</span>
+                    <span aria-hidden="true">&nearr;</span>
+                  </a>
+                </div>
+                <h3 class="text-sm font-bold text-slate-900">Office Address</h3>
+                <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                  Sudo Technologies,<br />
+                  Rajiv Park Road,<br />
+                  Kadapa, Andhra Pradesh, India
+                </p>
+              </div>
+              <div class="mt-3 rounded-xl overflow-hidden border border-slate-200/90 shadow-2xs bg-slate-100 h-32">
+                <iframe
+                  title="Sudo Technologies Office Location — Rajiv Park Road, Kadapa"
+                  src="https://maps.google.com/maps?q=Rajiv%20Park%20Road,%20Kadapa,%20Andhra%20Pradesh&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                  class="w-full h-full border-0"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+              </div>
+            </div>
+
+            <div class="studio-glass rounded-2xl p-5 flex flex-col justify-between">
+              <div>
+                <div class="w-9 h-9 rounded-xl bg-cyan-500/15 text-cyan-800 flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+                </div>
+                <h3 class="text-sm font-bold text-slate-900">Call, WhatsApp &amp; Timings</h3>
+                <ul class="mt-1.5 space-y-1.5 text-sm text-slate-600">
+                  <li>Phone / WA: <a href="tel:+919030309036" class="font-semibold text-cyan-800 hover:underline">+91-9030309036</a></li>
+                  <li>Email: <a href="mailto:sudo9tech@gmail.com" class="font-semibold text-cyan-800 hover:underline">sudo9tech@gmail.com</a></li>
+                  <li>Open: Mon–Sat, 10:00 AM – 7:00 PM IST</li>
+                </ul>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-200/70 flex flex-wrap gap-2">
+                <a href="tel:+919030309036" class="flex-1 text-center py-2 px-3 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white transition">Call Office</a>
+                <a href="https://wa.me/919030309036?text=Hello%20Sudo%20Technologies%2C%20I%20would%20like%20to%20visit%20your%20Kadapa%20office." target="_blank" rel="noopener" class="flex-1 text-center py-2 px-3 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition">WhatsApp</a>
+              </div>
+            </div>
+
+            <div class="sm:col-span-2 studio-glass rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+              <span class="text-sm font-semibold text-slate-800">Not sure where to start? We will guide you step by step.</span>
+              <button type="button" data-open-booking class="btn-cyan-pill px-5 py-2.5 text-xs sm:text-sm">
+                Book a Free Consultation
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="mt-4 px-2 flex flex-col sm:flex-row items-center justify-center gap-3 text-xs text-slate-700 font-medium">
+          <span>&copy; <span id="yearSpan"></span> <strong class="brand-multicolor-text font-extrabold">Sudo <span class="brand-accent">Technologies</span></strong>, Kadapa. All rights reserved.</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- FLOATING AI PROJECT ASSISTANT WIDGET -->
+    <div class="fixed bottom-4 right-4 z-50">
+      <button type="button" id="aiLauncherBtn" class="btn-cyan-pill px-4 py-3 flex items-center gap-2.5 text-sm">
+        <span class="sudo-terminal-badge font-terminal w-8 h-8 text-xs rounded-full" aria-hidden="true">
+          <span class="prompt-glyph">$</span><span class="prompt-cursor">_</span>
+        </span>
+        <span>AI Business Assistant</span>
+      </button>
+
+      <div id="aiDrawer" class="hidden mt-3 w-[360px] sm:w-[390px] max-w-[calc(100vw-2rem)] h-[500px] max-h-[calc(100vh-6rem)] studio-glass-strong rounded-3xl overflow-hidden flex flex-col border border-cyan-300/70">
+        <div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between gap-2">
+          <div>
+            <div class="text-sm font-bold flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+              <span>AI Business Assistant</span>
+            </div>
+            <div id="aiLiveClock" class="text-[11px] text-cyan-300">IST --:--:--</div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="aiEndBtn" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold cursor-pointer">End Chat</button>
+            <button type="button" id="aiRestartBtn" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold cursor-pointer">Restart</button>
+            <button type="button" id="aiCloseBtn" aria-label="Close AI Business Assistant" class="px-2.5 py-1 text-lg leading-none text-slate-300 hover:text-white cursor-pointer">&times;</button>
+          </div>
+        </div>
+
+        <div id="aiMessages" class="flex-1 overflow-y-auto p-3.5 space-y-2.5 text-sm"></div>
+        <div id="aiQuickReplies" class="px-3 py-2 flex flex-wrap gap-1.5 border-t border-slate-200/70 bg-white/60"></div>
+
+        <form id="aiForm" class="p-2.5 bg-white/90 border-t border-slate-200 flex gap-2">
+          <input id="aiInput" type="text" placeholder="Ask in simple words, e.g. get more customers..." autocomplete="off" class="flex-1 rounded-xl px-3 py-2 bg-slate-50 border border-slate-200 text-slate-900 focus:outline-none focus:border-cyan-500" />
+          <button type="submit" class="btn-cyan-pill px-4 py-2 text-xs font-bold">Send</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICE DETAILS MODAL (#serviceModal) -->
+  <div id="serviceModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="serviceModalTitle">
+    <div class="studio-glass-strong rounded-3xl w-full max-w-lg p-6 relative max-h-[90vh] overflow-y-auto">
+      <button type="button" id="closeServiceModal" aria-label="Close service details" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white border border-slate-200 text-slate-700 font-bold flex items-center justify-center hover:bg-slate-100 cursor-pointer">&times;</button>
+      <div class="rounded-2xl overflow-hidden aspect-[16/10] w-full mb-4 border border-white shadow-xs bg-slate-100">
+        <img id="serviceModalImg" src="" alt="" class="w-full h-full object-cover" />
+      </div>
+      <span id="serviceModalCat" class="text-xs font-bold text-cyan-700 uppercase">Category</span>
+      <h3 id="serviceModalTitle" class="font-editorial text-xl font-bold text-slate-900 mt-1">Service Name</h3>
+      <p id="serviceModalDesc" class="text-sm text-slate-600 mt-2 leading-relaxed"></p>
+
+      <div class="mt-4 rounded-2xl bg-white/85 border border-slate-200/80 p-4">
+        <div class="text-xs font-bold text-slate-500 uppercase mb-2">How This Helps Your Business</div>
+        <ul id="serviceModalBullets" class="space-y-1.5 text-sm text-slate-800 list-disc pl-4"></ul>
+      </div>
+
+      <div class="mt-5 flex flex-wrap justify-end gap-2.5">
+        <button type="button" id="modalAskAiBtn" class="rounded-full px-4 py-2.5 text-xs sm:text-sm font-semibold bg-white border border-slate-300 text-slate-800 hover:bg-slate-50 cursor-pointer">
+          Ask a Question
+        </button>
+        <button type="button" id="modalBookServiceBtn" class="btn-cyan-pill px-5 py-2.5 text-xs sm:text-sm">
+          Book Free Consultation
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONSULTATION BOOKING MODAL -->
+  <div id="bookingModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="bookingModalHeading">
+    <div class="studio-glass-strong rounded-3xl w-full max-w-lg p-6 relative max-h-[90vh] overflow-y-auto">
+      <button type="button" id="closeBookingModal" aria-label="Close booking modal" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white border border-slate-200 text-slate-700 font-bold flex items-center justify-center hover:bg-slate-100 cursor-pointer">&times;</button>
+      <span class="text-xs font-bold text-cyan-700 uppercase">Sudo Technologies</span>
+      <h3 id="bookingModalHeading" class="font-editorial text-xl font-bold text-slate-900 mt-0.5">Book a Free Consultation</h3>
+      <p class="text-xs sm:text-sm text-slate-600 mt-1 mb-4">Leave your details and we will reply on WhatsApp in simple, clear words.</p>
+
+      <form id="modalBookingForm" class="space-y-3" novalidate>
+        <div>
+          <label for="modalName" class="block text-xs font-semibold text-slate-700 mb-1">Your Name *</label>
+          <input id="modalName" name="name" type="text" placeholder="Your name" required class="w-full rounded-xl px-3.5 py-2.5 bg-white/95 border border-slate-300 text-slate-900 focus:outline-none focus:border-cyan-500" />
+        </div>
+        <div>
+          <label for="modalPhone" class="block text-xs font-semibold text-slate-700 mb-1">Mobile or WhatsApp Number *</label>
+          <input id="modalPhone" name="phone" type="tel" placeholder="+91 9876543210" required class="w-full rounded-xl px-3.5 py-2.5 bg-white/95 border border-slate-300 text-slate-900 focus:outline-none focus:border-cyan-500" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="modalService" class="block text-xs font-semibold text-slate-700 mb-1">Service *</label>
+            <select id="modalService" name="service" class="w-full rounded-xl px-3 py-2.5 bg-white/95 border border-slate-300 text-slate-900 focus:outline-none focus:border-cyan-500"></select>
+          </div>
+          <div>
+            <label for="modalSlot" class="block text-xs font-semibold text-slate-700 mb-1">Best Time Slot *</label>
+            <select id="modalSlot" name="slot" class="w-full rounded-xl px-3 py-2.5 bg-white/95 border border-slate-300 text-slate-900 focus:outline-none focus:border-cyan-500"></select>
+          </div>
+        </div>
+        <div>
+          <label for="modalDetails" class="block text-xs font-semibold text-slate-700 mb-1">What Are You Looking For? *</label>
+          <textarea id="modalDetails" name="details" rows="3" placeholder="Tell us your business type, town/city, and what you want to achieve..." required class="w-full rounded-xl px-3.5 py-2 bg-white/95 border border-slate-300 text-slate-900 focus:outline-none focus:border-cyan-500"></textarea>
+        </div>
+        <button type="submit" class="btn-cyan-pill w-full py-3 text-sm">
+          Book &amp; Send to WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- HIDDEN ADMIN LEAD CONSOLE (#/admin) -->
+  <div id="adminView" class="hidden min-h-screen py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div id="adminLoginBox" class="max-w-md mx-auto mt-10 studio-glass-strong rounded-3xl p-7">
+        <div class="text-center mb-5">
+          <span class="sudo-terminal-badge font-terminal w-14 h-14 text-lg mx-auto mb-2.5" aria-hidden="true">
+            <span class="prompt-glyph">$</span><span class="prompt-cursor">_</span>
+          </span>
+          <h2 class="font-editorial text-xl font-bold text-slate-900">Lead Console Sign In</h2>
+          <p class="text-xs text-slate-500 mt-1">Demo password: <strong>sudo2026</strong></p>
+        </div>
+        <form id="adminLoginForm" class="space-y-3">
+          <div>
+            <label for="adminPwdInput" class="block text-xs font-semibold text-slate-700 mb-1">Console Password</label>
+            <input id="adminPwdInput" type="password" placeholder="Enter password" required class="w-full rounded-xl px-3.5 py-2.5 bg-white border border-slate-300 text-slate-900" />
+          </div>
+          <p id="adminAuthError" class="hidden text-xs font-semibold text-rose-600"></p>
+          <button type="submit" class="btn-cyan-pill w-full py-2.5 text-sm">Unlock Console</button>
+        </form>
+        <div class="mt-4 text-center">
+          <a href="#home" class="text-xs font-semibold text-cyan-800 hover:underline">&larr; Back to Website</a>
+        </div>
+      </div>
+
+      <div id="adminDashboardBox" class="hidden space-y-5">
+        <div class="studio-glass-strong rounded-3xl p-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="font-editorial text-xl font-bold text-slate-900">Sudo Technologies — Lead CRM Console</h2>
+              <span id="supabaseStatusBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-300">Local Storage Mode</span>
+            </div>
+            <p class="text-xs text-slate-600 mt-0.5">Hot / Warm / Cold lead scoring, status pipeline, CSV export &amp; Supabase cloud sync</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="openAddManualLeadBtn" class="px-4 py-2 rounded-full text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white cursor-pointer">
+              + Add Lead
+            </button>
+            <button type="button" id="exportLeadsCsvBtn" class="px-4 py-2 rounded-full text-xs font-bold bg-white hover:bg-cyan-50 border border-slate-300 text-slate-800 cursor-pointer">
+              Export CSV
+            </button>
+            <button type="button" id="toggleSupabasePanelBtn" class="px-4 py-2 rounded-full text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300 cursor-pointer">
+              Supabase Setup
+            </button>
+            <button type="button" id="refreshLeadsBtn" class="px-4 py-2 rounded-full text-xs font-semibold bg-white hover:bg-cyan-50 border border-slate-300 text-slate-800 cursor-pointer">
+              Sync Now
+            </button>
+            <a href="#home" class="px-4 py-2 rounded-full text-xs font-semibold bg-white border border-slate-300 text-slate-800">Public Site</a>
+            <button type="button" id="adminLogoutBtn" class="btn-cyan-pill px-4 py-2 text-xs">Sign Out</button>
+          </div>
+        </div>
+
+        <!-- HOT / WARM / COLD SUMMARY CARDS -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <button type="button" data-lead-card="All" class="studio-glass-strong rounded-2xl p-4 text-left border border-white hover:border-cyan-400 transition cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Leads</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-cyan-500"></span>
+            </div>
+            <div id="statTotalLeads" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+            <div id="statWonLeads" class="text-[11px] font-semibold text-emerald-700 mt-0.5">0 Won Deals</div>
+          </button>
+
+          <button type="button" data-lead-card="Hot" class="studio-glass-strong rounded-2xl p-4 text-left border border-rose-200/90 hover:border-rose-400 transition cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-rose-700">&#128293; Hot Leads</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800">Ready Now</span>
+            </div>
+            <div id="statHotLeads" class="text-2xl font-extrabold text-rose-700 mt-1">0</div>
+            <div class="text-[11px] text-slate-600 mt-0.5">Call / WhatsApp within 15 mins</div>
+          </button>
+
+          <button type="button" data-lead-card="Warm" class="studio-glass-strong rounded-2xl p-4 text-left border border-amber-200/90 hover:border-amber-400 transition cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-700">&#9728;&#65039; Warm Leads</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">Comparing</span>
+            </div>
+            <div id="statWarmLeads" class="text-2xl font-extrabold text-amber-700 mt-1">0</div>
+            <div class="text-[11px] text-slate-600 mt-0.5">Share demo &amp; pricing brochure</div>
+          </button>
+
+          <button type="button" data-lead-card="Cold" class="studio-glass-strong rounded-2xl p-4 text-left border border-sky-200/90 hover:border-sky-400 transition cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-sky-700">&#10052;&#65039; Cold Leads</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-sky-800">Nurture</span>
+            </div>
+            <div id="statColdLeads" class="text-2xl font-extrabold text-sky-700 mt-1">0</div>
+            <div class="text-[11px] text-slate-600 mt-0.5">Add to monthly WhatsApp offers</div>
+          </button>
+        </div>
+
+        <!-- SUPABASE CLOUD CONFIGURATION PANEL -->
+        <div id="supabaseConfigPanel" class="hidden studio-glass-strong rounded-3xl p-5 sm:p-6 border border-emerald-300/80 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Cloud Lead Storage</span>
+              <h3 class="font-editorial text-lg font-bold text-slate-900">Connect Your Supabase Project</h3>
+              <p class="text-xs text-slate-600 mt-0.5">Paste your Supabase Project URL and Public Anon Key so every lead submitted on mobile or desktop syncs to your cloud database.</p>
+            </div>
+            <button type="button" id="closeSupabasePanelBtn" class="px-3 py-1 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-700 cursor-pointer">Hide</button>
+          </div>
+
+          <form id="supabaseConfigForm" class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+            <div class="md:col-span-5">
+              <label for="sbUrlInput" class="block text-xs font-semibold text-slate-700 mb-1">Supabase Project URL</label>
+              <input id="sbUrlInput" type="url" placeholder="https://your-project-id.supabase.co" class="w-full rounded-xl px-3.5 py-2 bg-white border border-slate-300 text-slate-900 text-sm" />
+            </div>
+            <div class="md:col-span-5">
+              <label for="sbKeyInput" class="block text-xs font-semibold text-slate-700 mb-1">Supabase Anon Public Key</label>
+              <input id="sbKeyInput" type="password" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." class="w-full rounded-xl px-3.5 py-2 bg-white border border-slate-300 text-slate-900 text-sm" />
+            </div>
+            <div class="md:col-span-2 flex gap-2">
+              <button type="submit" class="btn-cyan-pill w-full py-2.5 px-4 text-xs">Save &amp; Sync</button>
+            </div>
+          </form>
+
+          <div class="rounded-2xl bg-slate-900 text-slate-100 p-4 text-xs space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-cyan-300">Run this SQL once in Supabase &rarr; SQL Editor:</span>
+              <button type="button" id="copySupabaseSqlBtn" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold text-white cursor-pointer">Copy SQL</button>
+            </div>
+            <pre id="supabaseSqlSnippet" class="overflow-x-auto text-[11px] text-emerald-200 font-terminal leading-relaxed">create table if not exists public.leads (
+  id text primary key,
+  name text not null,
+  phone text not null,
+  service text,
+  slot text,
+  details text,
+  source text,
+  priority text default 'Hot',
+  status text default 'New',
+  notes text default '',
+  created_at timestamptz default now()
+);
+alter table public.leads add column if not exists status text default 'New';
+alter table public.leads add column if not exists notes text default '';
+alter table public.leads enable row level security;
+create policy "Allow public insert leads" on public.leads for insert with check (true);
+create policy "Allow public select leads" on public.leads for select using (true);
+create policy "Allow public update leads" on public.leads for update using (true);
+create policy "Allow public delete leads" on public.leads for delete using (true);</pre>
+          </div>
+        </div>
+
+        <div class="studio-glass rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-lead-filter="All" class="lead-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-900 text-white cursor-pointer">All (<span id="cntAll">0</span>)</button>
+            <button type="button" data-lead-filter="Hot" class="lead-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-rose-700 border border-rose-200 cursor-pointer">&#128293; Hot (<span id="cntHot">0</span>)</button>
+            <button type="button" data-lead-filter="Warm" class="lead-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-amber-700 border border-amber-200 cursor-pointer">&#9728;&#65039; Warm (<span id="cntWarm">0</span>)</button>
+            <button type="button" data-lead-filter="Cold" class="lead-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-sky-700 border border-sky-200 cursor-pointer">&#10052;&#65039; Cold (<span id="cntCold">0</span>)</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+            <select id="adminStatusFilter" aria-label="Filter by pipeline status" class="rounded-full px-3.5 py-2 bg-white border border-slate-300 text-xs font-semibold text-slate-800">
+              <option value="All">Status: All</option>
+              <option value="New">New</option>
+              <option value="Contacted">Contacted</option>
+              <option value="Proposal Sent">Proposal Sent</option>
+              <option value="Won">Won</option>
+              <option value="Closed">Closed</option>
+            </select>
+            <input id="adminSearchBox" type="search" placeholder="Search name, phone, service, notes..." class="w-full sm:w-64 rounded-full px-4 py-2 bg-white border border-slate-300 text-slate-900" />
+          </div>
+        </div>
+
+        <div class="studio-glass-strong rounded-3xl overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead>
+              <tr class="border-b border-slate-200/80 text-xs uppercase text-slate-500">
+                <th class="py-3 px-4">Lead Temp</th>
+                <th class="py-3 px-4">Status</th>
+                <th class="py-3 px-4">Client</th>
+                <th class="py-3 px-4">Service &amp; Slot</th>
+                <th class="py-3 px-4">Source</th>
+                <th class="py-3 px-4">Quick Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminLeadsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD MANUAL LEAD MODAL (ADMIN) -->
+  <div id="addManualLeadModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="studio-glass-strong rounded-3xl w-full max-w-lg p-6 relative max-h-[90vh] overflow-y-auto">
+      <button type="button" id="closeAddManualLeadModal" aria-label="Close add lead modal" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white border border-slate-200 text-slate-700 font-bold cursor-pointer">&times;</button>
+      <span class="text-xs font-bold text-cyan-700 uppercase">Admin CRM Entry</span>
+      <h3 class="font-editorial text-xl font-bold text-slate-900 mt-0.5">Add Walk-In or Phone Call Lead</h3>
+      <form id="addManualLeadForm" class="mt-4 space-y-3" novalidate>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="manualLeadName" class="block text-xs font-semibold text-slate-700 mb-1">Client Name *</label>
+            <input id="manualLeadName" type="text" required placeholder="e.g., Srinivas Rao" class="w-full rounded-xl px-3.5 py-2 bg-white border border-slate-300 text-slate-900" />
+          </div>
+          <div>
+            <label for="manualLeadPhone" class="block text-xs font-semibold text-slate-700 mb-1">Phone / WhatsApp *</label>
+            <input id="manualLeadPhone" type="tel" required placeholder="e.g., 9876543210" class="w-full rounded-xl px-3.5 py-2 bg-white border border-slate-300 text-slate-900" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="manualLeadService" class="block text-xs font-semibold text-slate-700 mb-1">Service Needed</label>
+            <select id="manualLeadService" class="w-full rounded-xl px-3 py-2 bg-white border border-slate-300 text-slate-900"></select>
+          </div>
+          <div>
+            <label for="manualLeadPriority" class="block text-xs font-semibold text-slate-700 mb-1">Lead Temperature</label>
+            <select id="manualLeadPriority" class="w-full rounded-xl px-3 py-2 bg-white border border-slate-300 text-slate-900">
+              <option value="Hot">&#128293; Hot (Ready to Start)</option>
+              <option value="Warm">&#9728;&#65039; Warm (Comparing / Demo)</option>
+              <option value="Cold">&#10052;&#65039; Cold (Future Follow-Up)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="manualLeadDetails" class="block text-xs font-semibold text-slate-700 mb-1">Requirement &amp; Town</label>
+          <textarea id="manualLeadDetails" rows="2" placeholder="Shop name, Kadapa area, budget or call notes..." class="w-full rounded-xl px-3.5 py-2 bg-white border border-slate-300 text-slate-900"></textarea>
+        </div>
+        <button type="submit" class="btn-cyan-pill w-full py-2.5 text-sm">Save Lead to CRM</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- LEAD INSPECTOR MODAL -->
+  <div id="leadInspectorModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="studio-glass-strong rounded-3xl w-full max-w-lg p-6 relative max-h-[90vh] overflow-y-auto">
+      <button type="button" id="closeLeadInspector" aria-label="Close lead inspector" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white border border-slate-200 text-slate-700 font-bold cursor-pointer">&times;</button>
+      <span id="inspMeta" class="text-xs font-bold text-cyan-700 uppercase"></span>
+      <h3 id="inspName" class="font-editorial text-xl font-bold text-slate-900 mt-0.5"></h3>
+      <p id="inspPhoneService" class="text-xs text-slate-600 mt-0.5"></p>
+
+      <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5">
+          <span class="text-xs font-semibold text-slate-600">Temp:</span>
+          <button type="button" data-set-priority="Hot" class="insp-prio-btn px-3 py-1 rounded-lg text-xs font-bold bg-white border border-rose-200 text-rose-700 cursor-pointer">&#128293; Hot</button>
+          <button type="button" data-set-priority="Warm" class="insp-prio-btn px-3 py-1 rounded-lg text-xs font-bold bg-white border border-amber-200 text-amber-700 cursor-pointer">&#9728;&#65039; Warm</button>
+          <button type="button" data-set-priority="Cold" class="insp-prio-btn px-3 py-1 rounded-lg text-xs font-bold bg-white border border-sky-200 text-sky-700 cursor-pointer">&#10052;&#65039; Cold</button>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <label for="inspStatusSelect" class="text-xs font-semibold text-slate-600">Stage:</label>
+          <select id="inspStatusSelect" class="rounded-lg px-2.5 py-1 bg-white border border-slate-300 text-xs font-bold text-slate-800">
+            <option value="New">New</option>
+            <option value="Contacted">Contacted</option>
+            <option value="Proposal Sent">Proposal Sent</option>
+            <option value="Won">Won</option>
+            <option value="Closed">Closed</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mt-3 rounded-2xl bg-slate-50 border border-slate-200/80 p-3.5">
+        <div class="text-[11px] font-bold text-slate-500 uppercase mb-1">Client Requirement</div>
+        <pre id="inspSummary" class="text-xs text-slate-800 whitespace-pre-wrap font-sans"></pre>
+      </div>
+
+      <div class="mt-3">
+        <div class="flex items-center justify-between mb-1">
+          <label for="inspAdminNotes" class="block text-xs font-semibold text-slate-700">Internal Team Notes (Quote, Call Summary)</label>
+          <button type="button" id="inspSaveNotesBtn" class="text-[11px] font-bold text-cyan-700 hover:underline cursor-pointer">Save Notes</button>
+        </div>
+        <textarea id="inspAdminNotes" rows="2" placeholder="e.g., Quoted ₹15,000 for Google Ads + WhatsApp setup. Follow up Friday..." class="w-full rounded-xl px-3 py-2 bg-white border border-slate-300 text-xs text-slate-900"></textarea>
+      </div>
+
+      <div class="mt-3">
+        <label for="inspWaText" class="block text-xs font-semibold text-slate-700 mb-1">WhatsApp Follow-Up Message</label>
+        <textarea id="inspWaText" rows="2" class="w-full rounded-xl px-3 py-2 bg-white border border-slate-300 text-xs text-slate-900"></textarea>
+      </div>
+
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
+        <button type="button" id="inspDeleteLeadBtn" class="px-3.5 py-2 rounded-full text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 cursor-pointer">Delete Lead</button>
+        <div class="flex flex-wrap items-center gap-2">
+          <a id="inspCallBtn" href="#" class="px-3.5 py-2 rounded-full text-xs font-bold bg-slate-900 text-white hover:bg-slate-800">Call Now</a>
+          <button type="button" id="inspCopyBtn" class="px-3.5 py-2 rounded-full text-xs font-bold bg-white border border-slate-300 text-slate-800 cursor-pointer">Copy Msg</button>
+          <a id="inspOpenWaLink" href="#" target="_blank" rel="noopener" class="btn-cyan-pill px-4 py-2 text-xs">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <!-- Modular Application Scripts -->
+  <script src="js/config/app.config.js"></script>
+  <script src="js/data/catalog.data.js"></script>
+  <script src="js/services/utils.service.js"></script>
+  <script src="js/services/leads.service.js"></script>
+  <script src="js/components/services.ui.js"></script>
+  <script src="js/components/chat-widget.js"></script>
+  <script src="js/admin/crm-console.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
