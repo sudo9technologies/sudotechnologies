@@ -11,8 +11,8 @@ window.SudoApp.config = {
   ADMIN_PASS: "sudo2026",
   ADMIN_WA: "919030309036",
   DEFAULT_SUPABASE: {
-    url: "",
-    anonKey: ""
+    url: "https://gwuvwrrnnodtibarwbzo.supabase.co",
+    anonKey: "sb_publishable_Eore77zlGbZqHh0BHkbUqg_g7hGcVeN"
   }
 };
 
